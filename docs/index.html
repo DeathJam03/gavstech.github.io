@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gav's Tech Solutions | Hosting, Design, Software &amp; IT Services</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      --navy-dark: #081529;
+      --navy-main: #0d1f3c;
+      --navy-card: #132a4f;
+      --orange-accent: #f37021;
+      --orange-hover: #d95d14;
+      --text-light: #ffffff;
+      --text-muted: #a6b7d0;
+      --border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--navy-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navigation */
+    header {
+      background-color: var(--navy-main);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .logo-wrap img {
+      height: 44px;
+      width: 44px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .logo-text {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-light);
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+    }
+
+    .logo-text span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--orange-accent);
+      letter-spacing: 1.4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 0.35rem 0.2rem;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links button:hover,
+    .nav-links button.active {
+      color: var(--orange-accent);
+      font-weight: 600;
+    }
+
+    .nav-links button.active::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--orange-accent);
+      border-radius: 2px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-light);
+      font-size: 1.3rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* Page View Switching */
+    .page-view {
+      display: none;
+      flex: 1;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Shared Components */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background: rgba(243, 112, 33, 0.16);
+      color: var(--orange-accent);
+      padding: 0.3rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .page-hero {
+      background: linear-gradient(135deg, var(--navy-main) 0%, var(--navy-dark) 100%);
+      padding: 3.75rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .page-hero h1 {
+      font-size: 2.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .page-hero h1 span {
+      color: var(--orange-accent);
+    }
+
+    .page-hero p {
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    .btn-primary {
+      background: var(--orange-accent);
+      color: #fff;
+      padding: 0.75rem 1.45rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-light);
+      padding: 0.75rem 1.45rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--orange-accent);
+      color: var(--orange-accent);
+    }
+
+    /* ================= HOME PAGE STYLES ================= */
+    .home-hero {
+      background: radial-gradient(circle at top right, rgba(243, 112, 33, 0.14), transparent 48%),
+                  linear-gradient(135deg, var(--navy-main) 0%, var(--navy-dark) 100%);
+      padding: 3.5rem 1.5rem 4.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 1.1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .home-hero h1 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 1.1rem;
+    }
+
+    .home-hero h1 span {
+      color: var(--orange-accent);
+    }
+
+    .home-hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .banner-frame {
+      background: var(--navy-main);
+      border: 2px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .banner-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 2.75rem auto;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header h2 span {
+      color: var(--orange-accent);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* 6-Card Grid (3 columns on desktop, 2 on tablet, 1 on mobile) */
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .mini-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.75rem;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--orange-accent);
+    }
+
+    .mini-card-top {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mini-num {
+      background: rgba(243, 112, 33, 0.16);
+      color: var(--orange-accent);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .mini-card .icon {
+      font-size: 1.75rem;
+    }
+
+    .mini-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .mini-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .ai-banner {
+      background: var(--navy-main);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .ai-banner h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .ai-banner h2 span {
+      color: var(--orange-accent);
+    }
+
+    .ai-banner p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .ai-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-box {
+      background: var(--navy-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--orange-accent);
+    }
+
+    .stat-box span {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= SERVICES PAGE STYLES ================= */
+    .service-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .detail-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .detail-card:hover {
+      border-color: var(--orange-accent);
+      transform: translateY(-3px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      background: rgba(243, 112, 33, 0.16);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .detail-card h2 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }
+
+    .detail-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.15rem;
+      font-size: 0.93rem;
+    }
+
+    .deliverables {
+      list-style: none;
+      margin-bottom: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 0.9rem;
+    }
+
+    .deliverables li {
+      padding: 0.35rem 0 0.35rem 1.35rem;
+      position: relative;
+      font-size: 0.9rem;
+    }
+
+    .deliverables li::before {
+      content: "✓";
+      color: var(--orange-accent);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .process-section {
+      background: var(--navy-main);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 2.5rem;
+    }
+
+    .process-section h2 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .process-section h2 span {
+      color: var(--orange-accent);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .step-item {
+      background: var(--navy-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .step-num {
+      display: inline-block;
+      background: var(--orange-accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ================= BLOG PAGE STYLES ================= */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: var(--navy-card);
+      color: var(--text-light);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 1.1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--orange-accent);
+      border-color: var(--orange-accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .featured-post {
+      background: var(--navy-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .featured-post h2 {
+      font-size: 1.7rem;
+      margin-bottom: 0.9rem;
+      line-height: 1.3;
+    }
+
+    .featured-post p {
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .feature-steps {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .feature-steps li {
+      margin-bottom: 0.55rem;
+      font-size: 0.94rem;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .feature-steps li::before {
+      content: "✓";
+      color: var(--orange-accent);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .featured-visual {
+      background: var(--navy-main);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.75rem;
+      text-align: center;
+    }
+
+    .featured-visual img {
+      width: 110px;
+      height: 110px;
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .blog-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--orange-accent);
+    }
+
+    .blog-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .blog-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-color);
+      padding-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= CONTACT PAGE STYLES ================= */
+    .quick-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .contact-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.75rem;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--orange-accent);
+    }
+
+    .contact-card .card-icon {
+      font-size: 2.1rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .contact-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin: 0.4rem 0 1rem 0;
+    }
+
+    .card-link {
+      color: var(--orange-accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .form-panel,
+    .location-panel {
+      background: var(--navy-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 2.1rem;
+    }
+
+    .form-panel h2,
+    .location-panel h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .form-panel p,
+    .location-panel p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.05rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--navy-main);
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--orange-accent);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.2rem;
+    }
+
+    .brand-location-card {
+      background: var(--navy-main);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .brand-location-card img {
+      width: 100%;
+      display: block;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand-location-body {
+      padding: 1.25rem;
+    }
+
+    .hours-list {
+      list-style: none;
+      border-top: 1px solid var(--border-color);
+      padding-top: 1rem;
+      font-size: 0.92rem;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.45rem 0;
+      color: var(--text-muted);
+    }
+
+    .hours-list li strong {
+      color: var(--text-light);
+    }
+
+    .faq-section {
+      background: var(--navy-main);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 2.1rem;
+    }
+
+    .faq-section h2 {
+      font-size: 1.55rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .faq-item h4 {
+      color: var(--orange-accent);
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .faq-item p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      background: var(--navy-main);
+      border: 1px solid var(--border-color);
+      max-width: 680px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 2rem;
+      max-height: 85vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .close-modal:hover {
+      color: var(--orange-accent);
+    }
+
+    .modal-box h2 {
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-box p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-main);
+      border-top: 1px solid var(--border-color);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    footer strong {
+      color: var(--text-light);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .hero-inner,
+      .ai-banner,
+      .featured-post,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .home-hero h1 {
+        font-size: 2.1rem;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--navy-main);
+        flex-direction: column;
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid var(--border-color);
+        align-items: flex-start;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation with Square Logo -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap" onclick="switchPage('home')">
+        <img src="logo.png" alt="Gav's Tech Solutions Logo" />
+        <div class="logo-text">GAV'S <span>TECH SOLUTIONS</span></div>
+      </div>
+      <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><button class="nav-btn active" data-page="home" onclick="switchPage('home')">Home</button></li>
+        <li><button class="nav-btn" data-page="services" onclick="switchPage('services')">Services</button></li>
+        <li><button class="nav-btn" data-page="blog" onclick="switchPage('blog')">Blog</button></li>
+        <li><button class="nav-btn" data-page="contact" onclick="switchPage('contact')">Contact</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HOME PAGE ==================== -->
+  <section id="page-home" class="page-view active">
+    <div class="home-hero">
+      <div class="hero-inner">
+        <div>
+          <span class="pill-tag">Balaju Height, Kathmandu</span>
+          <h1>Complete Digital, Design &amp; <span>IT Solutions</span></h1>
+          <p>From website hosting, graphic design, and custom software to IT systems, database reporting, and social media management—helping businesses grow with reliable, privacy-first technology.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="switchPage('contact')">Start a Project</button>
+            <button class="btn-outline" onclick="switchPage('services')">View All 6 Services</button>
+          </div>
+        </div>
+
+        <!-- Official Brand Banner Showcase -->
+        <div class="banner-frame">
+          <img src="banner.png" alt="Gav's Tech Solutions Official Banner" />
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Core <span>Services</span></h2>
+        <p>Six specialized pillars designed to build, manage, and scale your business operations.</p>
+      </div>
+
+      <div class="grid-6">
+        <div class="mini-card">
+          <div>
+            <div class="mini-card-top">
+              <span class="mini-num">01</span>
+              <span class="icon">🌐</span>
+            </div>
+            <h3>Website Hosting</h3>
+            <p>Fast, secure, and reliable website hosting, domain setup, SSL security, and ongoing uptime management.</p>
+          </div>
+        </div>
+
+        <div class="mini-card">
+          <div>
+            <div class="mini-card-top">
+              <span class="mini-num">02</span>
+              <span class="icon">🎨</span>
+            </div>
+            <h3>Graphics Designs</h3>
+            <p>High-impact logos, banners, promotional ads, social media content, menus, and print-ready marketing materials.</p>
+          </div>
+        </div>
+
+        <div class="mini-card">
+          <div>
+            <div class="mini-card-top">
+              <span class="mini-num">03</span>
+              <span class="icon">📱</span>
+            </div>
+            <h3>Software &amp; Application Development</h3>
+            <p>Custom web applications, Android apps, and tailored desktop software built around your daily workflow.</p>
+          </div>
+        </div>
+
+        <div class="mini-card">
+          <div>
+            <div class="mini-card-top">
+              <span class="mini-num">04</span>
+              <span class="icon">🖥️</span>
+            </div>
+            <h3>IT Support &amp; Systems</h3>
+            <p>Dependable hardware/software troubleshooting, workstation setup, network configuration, and local AI deployment.</p>
+          </div>
+        </div>
+
+        <div class="mini-card">
+          <div>
+            <div class="mini-card-top">
+              <span class="mini-num">05</span>
+              <span class="icon">📊</span>
+            </div>
+            <h3>Database &amp; Reporting</h3>
+            <p>Structured database architecture, inventory/sales tracking, automated data backups, and clear business reports.</p>
+          </div>
+        </div>
+
+        <div class="mini-card">
+          <div>
+            <div class="mini-card-top">
+              <span class="mini-num">06</span>
+              <span class="icon">📣</span>
+            </div>
+            <h3>Social Media Management</h3>
+            <p>Consistent content scheduling, visual branding, page optimization, and audience growth for Facebook &amp; Instagram.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-banner">
+        <div>
+          <span class="pill-tag">Privacy-First Tech</span>
+          <h2>Powered by <span>100% Offline AI</span></h2>
+          <p>Unlike standard online AI tools that send your business photos and files to remote servers, our studio runs local models directly on-device—keeping your brand assets and data completely private.</p>
+          <button class="btn-primary" onclick="switchPage('blog')">Read How It Works</button>
+        </div>
+
+        <div class="ai-stats">
+          <div class="stat-box">
+            <strong>0%</strong>
+            <span>Cloud Uploads</span>
+          </div>
+          <div class="stat-box">
+            <strong>100%</strong>
+            <span>Client Privacy</span>
+          </div>
+          <div class="stat-box">
+            <strong>Offline</strong>
+            <span>Works Without Wi-Fi</span>
+          </div>
+          <div class="stat-box">
+            <strong>Fast</strong>
+            <span>Local Turnaround</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. SERVICES PAGE ==================== -->
+  <section id="page-services" class="page-view">
+    <div class="page-hero">
+      <span class="pill-tag">What We Offer</span>
+      <h1>Gav's Tech Solutions <span>Services</span></h1>
+      <p>End-to-end digital, design, software, database, and IT solutions tailored for shops, schools, and organizations in Kathmandu.</p>
+    </div>
+
+    <div class="container">
+      <div class="service-detail-grid">
+        <!-- 1. Website Hosting -->
+        <div class="detail-card">
+          <div>
+            <div class="card-header">
+              <div class="icon-box">🌐</div>
+              <h2>1. Website Hosting</h2>
+            </div>
+            <p>Keep your business online 24/7 with fast servers, smooth domain setup, and worry-free technical maintenance.</p>
+            <ul class="deliverables">
+              <li>Shared &amp; Cloud Web Hosting Setup</li>
+              <li>Domain Registration (.com / .com.np) &amp; DNS</li>
+              <li>Free SSL Certificates &amp; Security Hardening</li>
+              <li>Regular Backups &amp; Speed Optimization</li>
+            </ul>
+          </div>
+          <button class="btn-primary" onclick="goToContactWithService('Website Hosting')">Inquire About Hosting</button>
+        </div>
+
+        <!-- 2. Graphics Designs -->
+        <div class="detail-card">
+          <div>
+            <div class="card-header">
+              <div class="icon-box">🎨</div>
+              <h2>2. Graphics Designs</h2>
+            </div>
+            <p>Memorable brand visuals and marketing assets crafted for both digital screens and high-resolution print.</p>
+            <ul class="deliverables">
+              <li>Custom Brand Logos &amp; Vector Files</li>
+              <li>Event Banners, Flex &amp; Offer Posters</li>
+              <li>High-Converting Social Media Ads</li>
+              <li>Branded Visual Contents, Flyers &amp; Menus</li>
+            </ul>
+          </div>
+          <button class="btn-primary" onclick="goToContactWithService('Graphics Designs (Logo, banner, ads, contents)')">Order Graphics Design</button>
+        </div>
+
+        <!-- 3. Software and application development -->
+        <div class="detail-card">
+          <div>
+            <div class="card-header">
+              <div class="icon-box">📱</div>
+              <h2>3. Software &amp; Application Development</h2>
+            </div>
+            <p>Custom-built mobile apps, websites, and business software engineered for speed, simplicity, and reliability.</p>
+            <ul class="deliverables">
+              <li>Custom Web &amp; Desktop Business Software</li>
+              <li>Android Mobile App Development</li>
+              <li>Billing, POS &amp; Inventory Applications</li>
+              <li>Modern UI/UX Design &amp; App Deployment</li>
+            </ul>
+          </div>
+          <button class="btn-primary" onclick="goToContactWithService('Software and application development')">Discuss Software / App</button>
+        </div>
+
+        <!-- 4. IT support and systems -->
+        <div class="detail-card">
+          <div>
+            <div class="card-header">
+              <div class="icon-box">🖥️</div>
+              <h2>4. IT Support &amp; Systems</h2>
+            </div>
+            <p>Reliable technical support and system setup to keep your office computers, software, and networks running smoothly.</p>
+            <ul class="deliverables">
+              <li>System Installation, Tuning &amp; Troubleshooting</li>
+              <li>Office Network &amp; Printer Configuration</li>
+              <li>Offline Local AI Workstation Setup</li>
+              <li>Ongoing Technical Maintenance &amp; Support</li>
+            </ul>
+          </div>
+          <button class="btn-primary" onclick="goToContactWithService('IT support and systems')">Request IT Support</button>
+        </div>
+
+        <!-- 5. Database and reporting -->
+        <div class="detail-card">
+          <div>
+            <div class="card-header">
+              <div class="icon-box">📊</div>
+              <h2>5. Database &amp; Reporting</h2>
+            </div>
+            <p>Turn raw operational records into organized databases and clear, actionable reports for smarter decisions.</p>
+            <ul class="deliverables">
+              <li>PostgreSQL / SQL Database Design &amp; Setup</li>
+              <li>Automated Sales, Stock &amp; Attendance Reports</li>
+              <li>Data Cleanup, Migration &amp; Backup Systems</li>
+              <li>Custom Summary Dashboards &amp; Exports</li>
+            </ul>
+          </div>
+          <button class="btn-primary" onclick="goToContactWithService('Database and reporting')">Inquire About Database</button>
+        </div>
+
+        <!-- 6. Social Media Management -->
+        <div class="detail-card">
+          <div>
+            <div class="card-header">
+              <div class="icon-box">📣</div>
+              <h2>6. Social Media Management</h2>
+            </div>
+            <p>Build a consistent, trustworthy online presence with planned posts, reels, and active page management.</p>
+            <ul class="deliverables">
+              <li>Facebook &amp; Instagram Page Setup &amp; Branding</li>
+              <li>Monthly Content Calendar &amp; Post Scheduling</li>
+              <li>Promotional Reels &amp; Engaging Captions</li>
+              <li>Ad Campaign Setup &amp; Performance Tracking</li>
+            </ul>
+          </div>
+          <button class="btn-primary" onclick="goToContactWithService('Social Media Management')">Manage My Socials</button>
+        </div>
+      </div>
+
+      <div class="process-section">
+        <h2>How We <span>Work Together</span></h2>
+        <div class="steps-grid">
+          <div class="step-item">
+            <span class="step-num">Step 1</span>
+            <h3>Consultation</h3>
+            <p>Share your goals via WhatsApp, email, or at our Balaju Height studio.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">Step 2</span>
+            <h3>Plan &amp; Prototype</h3>
+            <p>We map out the system architecture, design draft, or content plan.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">Step 3</span>
+            <h3>Build &amp; Refine</h3>
+            <p>We develop, test, and polish every detail based on your feedback.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">Step 4</span>
+            <h3>Launch &amp; Support</h3>
+            <p>Go live with full handover, documentation, and ongoing technical support.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. BLOG PAGE ==================== -->
+  <section id="page-blog" class="page-view">
+    <div class="page-hero">
+      <span class="pill-tag">Studio Journal</span>
+      <h1>Insights, Guides &amp; <span>Tech Updates</span></h1>
+      <p>Practical workflows on offline AI, graphic design, software development, databases, and IT systems from Balaju Height, Kathmandu.</p>
+    </div>
+
+    <div class="container">
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterPosts('all', this)">All Posts</button>
+        <button class="filter-btn" onclick="filterPosts('ai', this)">Offline AI &amp; IT</button>
+        <button class="filter-btn" onclick="filterPosts('design', this)">Graphics &amp; Social</button>
+        <button class="filter-btn" onclick="filterPosts('web', this)">Software, DB &amp; Hosting</button>
+      </div>
+
+      <article class="featured-post" data-category="ai">
+        <div>
+          <span class="pill-tag">Featured • Local AI &amp; IT</span>
+          <h2>How Our 100% Offline AI Workflow Protects Your Business Data</h2>
+          <p>Most AI tools send your photos, menus, and documents to external cloud servers. At Gav's Tech Solutions, we run open-source AI models directly on local hardware—with zero internet required.</p>
+          <ul class="feature-steps">
+            <li><strong>No Cloud Uploads:</strong> Client files never leave our studio machine.</li>
+            <li><strong>Local Engines:</strong> Powered by ComfyUI for visuals and LM Studio for text workflows.</li>
+            <li><strong>Zero Downtime:</strong> Fast turnaround even when internet connections drop.</li>
+          </ul>
+          <button class="btn-primary" onclick="openArticle('offline-ai')">Read Full Breakdown</button>
+        </div>
+        <div class="featured-visual">
+          <img src="logo.png" alt="Gav's Tech Solutions Logo" />
+          <div style="font-weight: 700; font-size: 1.15rem; color: var(--orange-accent); margin-bottom: 0.4rem;">100% On-Device Processing</div>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;">Wi-Fi OFF • Zero Subscriptions • Complete Privacy</p>
+        </div>
+      </article>
+
+      <div class="blog-grid">
+        <article class="blog-card" data-category="design">
+          <div>
+            <span class="pill-tag">Graphics &amp; Social</span>
+            <h3>Designing High-Impact Logos, Banners &amp; Ads for Local Brands</h3>
+            <p>Why consistent brand colors, clean typography, and clear call-to-actions boost engagement across Facebook ads and print banners.</p>
+          </div>
+          <div class="card-footer">
+            <span>Dec 2026 • 3 min read</span>
+            <button class="btn-primary" style="padding: 0.45rem 1rem; font-size: 0.85rem;" onclick="openArticle('design-posters')">Read</button>
+          </div>
+        </article>
+
+        <article class="blog-card" data-category="web">
+          <div>
+            <span class="pill-tag">Database &amp; Software</span>
+            <h3>Why Structured Databases &amp; Automated Reports Save Hours Weekly</h3>
+            <p>Moving away from scattered spreadsheets to a clean database system prevents data loss and generates instant daily sales and stock reports.</p>
+          </div>
+          <div class="card-footer">
+            <span>Dec 2026 • 4 min read</span>
+            <button class="btn-primary" style="padding: 0.45rem 1rem; font-size: 0.85rem;" onclick="openArticle('business-web')">Read</button>
+          </div>
+        </article>
+
+        <article class="blog-card" data-category="ai">
+          <div>
+            <span class="pill-tag">Offline AI &amp; Social</span>
+            <h3>Animating Product Graphics Locally for Facebook Reels</h3>
+            <p>A behind-the-scenes look at turning static brand artwork into smooth short promotional loops without expensive cloud subscriptions.</p>
+          </div>
+          <div class="card-footer">
+            <span>Dec 2026 • 3 min read</span>
+            <button class="btn-primary" style="padding: 0.45rem 1rem; font-size: 0.85rem;" onclick="openArticle('animate-local')">Read</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CONTACT PAGE ==================== -->
+  <section id="page-contact" class="page-view">
+    <div class="page-hero">
+      <span class="pill-tag">Get In Touch</span>
+      <h1>Let's Start Your <span>Next Project</span></h1>
+      <p>Need website hosting, graphic design, custom software, IT support, database reporting, or social media management? Reach out directly.</p>
+    </div>
+
+    <div class="container">
+      <div class="quick-cards">
+        <div class="contact-card">
+          <div class="card-icon">📞</div>
+          <h3>Call or WhatsApp</h3>
+          <p>Direct support for quick quotes and urgent technical or design requests.</p>
+          <a href="tel:9849228678" class="card-link">+977 9849228678</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="card-icon">📧</div>
+          <h3>Email Us</h3>
+          <p>Send logos, system requirements, or project briefs anytime.</p>
+          <a href="mailto:online.gav03@gmail.com" class="card-link">online.gav03@gmail.com</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="card-icon">📍</div>
+          <h3>Studio Location</h3>
+          <p>Available for local consultations and on-site IT support in Kathmandu.</p>
+          <span class="card-link">Balaju Height, Kathmandu</span>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="form-panel">
+          <h2>Send a Project Message</h2>
+          <p>Select the service you need and send your inquiry straight via WhatsApp or Email.</p>
+
+          <form id="inquiryForm" onsubmit="handleWhatsApp(event)">
+            <div class="form-group">
+              <label for="clientName">Your Name / Organization *</label>
+              <input type="text" id="clientName" placeholder="e.g., Everest Enterprises / Ram Sharma" required />
+            </div>
+
+            <div class="form-group">
+              <label for="clientPhone">Phone / WhatsApp Number *</label>
+              <input type="tel" id="clientPhone" placeholder="e.g., 98XXXXXXXX" required />
+            </div>
+
+            <div class="form-group">
+              <label for="serviceSelect">Service Needed</label>
+              <select id="serviceSelect">
+                <option value="Website Hosting">1. Website Hosting</option>
+                <option value="Graphics Designs (Logo, banner, ads, contents)">2. Graphics Designs (Logo, banner, ads, contents)</option>
+                <option value="Software and application development">3. Software and application development</option>
+                <option value="IT support and systems">4. IT support and systems</option>
+                <option value="Database and reporting">5. Database and reporting</option>
+                <option value="Social Media Management">6. Social Media Management</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="projectMessage">Project Details *</label>
+              <textarea id="projectMessage" rows="4" placeholder="Describe your requirements, timeline, or questions..." required></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button type="submit" class="btn-primary" style="flex: 1;">Send via WhatsApp</button>
+              <button type="button" class="btn-outline" style="flex: 1;" onclick="handleEmail()">Send via Email</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="location-panel">
+          <h2>Studio &amp; Availability</h2>
+          <p>Serving businesses across Kathmandu Valley as well as remote clients anywhere in Nepal.</p>
+
+          <div class="brand-location-card">
+            <img src="banner.png" alt="Gav's Tech Solutions Contact Banner" />
+            <div class="brand-location-body">
+              <a href="https://google.com" target="_blank" class="btn-outline" style="padding: 0.55rem 1.1rem; font-size: 0.88rem;">Open Balaju Height in Google Maps</a>
+            </div>
+          </div>
+
+          <ul class="hours-list">
+            <li><span>Sunday – Friday</span> <strong>10:00 AM – 6:00 PM</strong></li>
+            <li><span>Saturday</span> <strong>By Appointment / Online</strong></li>
+            <li><span>Response Time</span> <strong>Within a Few Hours</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h4>Can you handle both our website hosting and social media?</h4>
+            <p>Yes! Many of our clients bundle website hosting, graphic design, and monthly social media management so their branding stays consistent everywhere.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Do you build custom database and reporting tools for small businesses?</h4>
+            <p>Yes, we design lightweight databases and automated reporting dashboards tailored to inventory, billing, schools, and local organizations.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Do you provide on-site IT support in Kathmandu?</h4>
+            <p>Yes, we offer both remote troubleshooting and on-site system setup and IT support across Kathmandu Valley.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-overlay" id="articleModal" onclick="closeModal(event)">
+    <div class="modal-box">
+      <button class="close-modal" onclick="document.getElementById('articleModal').style.display='none'">&times;</button>
+      <span class="pill-tag" id="modalBadge">Category</span>
+      <h2 id="modalTitle">Article Title</h2>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-brand">
+      <img src="logo.png" alt="Gav's Tech Solutions Logo" />
+      <div style="text-align: left;">
+        <strong>Gav's Tech Solutions</strong><br />
+        <span style="font-size: 0.82rem;">Balaju Height, Kathmandu</span>
+      </div>
+    </div>
+    <p style="margin-top: 0.4rem;">📞 9849228678 &nbsp;|&nbsp; 📧 online.gav03@gmail.com</p>
+    <p style="margin-top: 0.8rem; font-size: 0.8rem;">&copy; 2026–2027 Gav's Tech Solutions. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Navigation & Page Switching
+    function switchPage(pageId) {
+      document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-page') === pageId);
+      });
+
+      document.getElementById('navLinks').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    function goToContactWithService(serviceName) {
+      switchPage('contact');
+      const select = document.getElementById('serviceSelect');
+      select.value = serviceName;
+    }
+
+    // Blog Filtering & Modal
+    const articles = {
+      'offline-ai': {
+        badge: 'Local AI & IT Systems',
+        title: 'How Our 100% Offline AI Workflow Protects Your Business Data',
+        body: `
+          <p>When businesses use standard online AI websites, every photo, logo, and document uploaded gets sent to third-party servers. At Gav's Tech Solutions, we run open-source AI models directly on local hardware—with zero internet required.</p>
+          <p><strong>How our local setup works:</strong></p>
+          <p>1. <strong>Local Model Storage:</strong> Open-source AI models are stored directly on our workstation drive rather than accessed over the internet.</p>
+          <p>2. <strong>On-Device Compute:</strong> Using tools like ComfyUI for image workflows and LM Studio for text drafting, all processing happens on our local hardware—even with Wi-Fi turned completely off.</p>
+          <p>3. <strong>Client Benefit:</strong> Your raw product images and brand assets stay strictly in-house, and we deliver clean edits and designs without server delays.</p>
+        `
+      },
+      'design-posters': {
+        badge: 'Graphics & Social Media',
+        title: 'Designing High-Impact Logos, Banners & Ads for Local Brands',
+        body: `
+          <p>Customers scroll past busy social media graphics in less than two seconds. A strong promotional ad or banner focuses on one clear offer, readable fonts, and direct contact details.</p>
+          <p>At Gav's Tech Solutions, we build cohesive visual branding—from vector logos to social media content—so your business looks trustworthy online and in print.</p>
+        `
+      },
+      'business-web': {
+        badge: 'Database & Software',
+        title: 'Why Structured Databases & Automated Reports Save Hours Weekly',
+        body: `
+          <p>Relying on scattered manual files makes tracking inventory, customer records, and daily sales slow and error-prone.</p>
+          <p>We design structured databases paired with clear reporting tools so business owners can view accurate summaries and backups in seconds.</p>
+        `
+      },
+      'animate-local': {
+        badge: 'Offline AI & Social',
+        title: 'Animating Product Graphics Locally for Facebook Reels',
+        body: `
+          <p>Short vertical videos consistently outperform static images on Facebook Reels. By pairing clean vector graphics with lightweight local motion workflows, we create smooth animated promos tailored to your brand colors.</p>
+        `
+      }
+    };
+
+    function filterPosts(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('[data-category]').forEach(post => {
+        if (category === 'all' || post.getAttribute('data-category') === category) {
+          post.style.display = post.classList.contains('featured-post') ? 'grid' : 'flex';
+        } else {
+          post.style.display = 'none';
+        }
+      });
+    }
+
+    function openArticle(id) {
+      const data = articles[id];
+      if (!data) return;
+      document.getElementById('modalBadge').innerText = data.badge;
+      document.getElementById('modalTitle').innerText = data.title;
+      document.getElementById('modalBody').innerHTML = data.body;
+      document.getElementById('articleModal').style.display = 'flex';
+    }
+
+    function closeModal(e) {
+      if (e.target.id === 'articleModal') {
+        document.getElementById('articleModal').style.display = 'none';
+      }
+    }
+
+    // Contact Form Handlers
+    function getFormData() {
+      return {
+        name: document.getElementById('clientName').value.trim(),
+        phone: document.getElementById('clientPhone').value.trim(),
+        service: document.getElementById('serviceSelect').value,
+        message: document.getElementById('projectMessage').value.trim()
+      };
+    }
+
+    function handleWhatsApp(e) {
+      e.preventDefault();
+      const d = getFormData();
+      const text = `Hello Gav's Tech Solutions!%0A*Name:* ${encodeURIComponent(d.name)}%0A*Phone:* ${encodeURIComponent(d.phone)}%0A*Service:* ${encodeURIComponent(d.service)}%0A*Details:* ${encodeURIComponent(d.message)}`;
+      window.open(`https://wa.me{text}`, '_blank');
+    }
+
+    function handleEmail() {
+      const d = getFormData();
+      if (!d.name || !d.message) {
+        alert('Please enter your name and project details first.');
+        return;
+      }
+      const subject = encodeURIComponent(`Project Inquiry: ${d.service} - ${d.name}`);
+      const body = encodeURIComponent(`Name: ${d.name}\nPhone: ${d.phone}\nService: ${d.service}\n\nProject Details:\n${d.message}`);
+      window.location.href = `mailto:online.gav03@gmail.com{subject}&body=${body}`;
+    }
+  </script>
+
+</body>
+</html>
